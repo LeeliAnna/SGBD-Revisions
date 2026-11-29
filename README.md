@@ -72,7 +72,7 @@ Une petite gestion de bibliothèque pour **apprendre chaque notion avant de l'ap
 - [ ] Installer la base **pubs** dans SQL Server (script dans la conversation du cours, base nommée exactement `pubs`)
 - [ ] Looping (outil de schéma EA, en .zip sur Teams) ou draw.io
 - [ ] Décider : projet seul·e ou à 2 ?
-- [ ] Transcrire les prochains cours au fil de l'eau (29 oct. et 12 nov. : y a-t-il eu cours ?)
+- [ ] Transcrire les prochains cours au fil de l'eau (aucun cours manquant à ce jour : pas de cours les 22 et 29 oct. ni le 12 nov.)
 
 ## Mon code
 

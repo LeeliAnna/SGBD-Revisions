@@ -31,7 +31,8 @@ Ce fichier sert de mémoire partagée entre les sessions Claude, sur tous mes PC
 
 - `sources/AAAA-MM-JJ-sujet.md` : résumés de cours générés depuis mes transcriptions (outil « Transcriptor »). Format : en-tête, résumé, plan, points clés, fiches, signaux examen 🎯, infos pratiques, lexique, quiz, zones d'ombre.
 - Cours transcrits : 1, 8 et 15 octobre ; 5, 19, 21 (samedi, Teams) et 26 novembre. Les cours ont lieu le **jeudi**.
-- Statut inconnu : 29 octobre et 12 novembre (pas de commit du prof, peut-être pas de cours).
+- Pas de cours le 22 octobre, le 29 octobre ni le 12 novembre (confirmé).
+- Projet seul·e ou à 2 : **pas encore décidé**.
 - Prochains cours annoncés : Dapper dans l'API (insert/update/delete), transactions, gestion globale des erreurs, puis Entity Framework et sécurité. Dernier cours le 25 février 2027.
 - Documents bruts : `C:\Users\admin\Downloads\SGBD - Sources` (transcripts, énoncé `projet sgbd.docx`, notes `explications.docx`, exemple de cahier des charges `Cdc-FifaManager…pdf`).
 
