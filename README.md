@@ -1,50 +1,78 @@
 # SGBD — Révisions et fil rouge
 
 Repo de rattrapage du cours **Programmation orientée SGBD** (C# / .NET 10 + SQL Server).
-Objectif : comprendre et savoir **défendre** chaque ligne du projet SGBD à rendre en juin.
+Objectif : réussir le **projet d'examen** (gestion des vols d'un aéroport, remise le **dimanche 30 mai 2027 à 23h**) et savoir **défendre** chaque ligne à l'oral.
+
+👉 **Tout sur le projet : [`projet/README.md`](projet/README.md)** (règles métier R-01 à R-24, exigences techniques, livrables, questions à poser au prof)
 
 ## Règles du jeu
 
 - **Je code tout à la main.** Pas de copier-coller depuis le repo du prof ni depuis mes anciens projets.
-- **Workflow Git obligatoire** (le prof évalue l'historique) : issue → branche → commits → push → pull request → merge dans `main`.
+- **Workflow Git obligatoire** (le prof évalue l'historique, et le projet exige work items, branches et merge requests) : issue → branche → commits → push → pull request → merge dans `main`.
 - Chaque séance = **fiche** (comprendre) + **exercices** (s'entraîner) + **étape du fil rouge** (construire).
 - Après chaque séance : je fais relire mon code et je réponds aux questions « style défense ».
 
+## Carte des notions
+
+| Cours | Notions | Source |
+|---|---|---|
+| 1 oct. | Modèle, interface Repository, Fake, tests xUnit, workflow Git, CI | [résumé](sources/2026-10-01-repository-tests-git.md) |
+| 8 oct. | SQL Server (collation, contraintes, index), ADO.NET, Factory, `appsettings.json` | [résumé](sources/2026-10-08-sqlserver-adonet-factory.md) |
+| 15 oct. | SQL incorporé, procédures stockées, Docker + Testcontainers | [résumé](sources/2026-10-15-sql-embarque-procedures-testcontainers.md) |
+| 5 nov. | Web API, clean architecture (4 couches), injection de dépendances, Singleton / Scoped / Transient, async + `CancellationToken`, pattern Options, CRUD, règles métier dans le domaine | [résumé](sources/2026-11-05-webapi-clean-architecture-injection.md) |
+| 19 nov. | Inversion de dépendance (l'interface appartient à la couche qui l'utilise), services à clé, **tests par couche** (xUnit, mocks, Testcontainers) | [résumé](sources/2026-11-19-clean-architecture-tests-par-couche.md) |
+| 21 nov. (samedi, Teams) | **Pattern use case**, entité avec `Create` + exceptions du domaine, DTO + mapping, Moq, **Dapper** (alias SQL = propriétés), base pubs | [résumé](sources/2026-11-21-use-case-dapper-pubs.md) |
+| 26 nov. | **Énoncé du projet d'examen** + récapitulatif théorique | [résumé](sources/2026-11-26-projet-examen-recap.md) |
+| à venir | Dapper dans l'API (insert/update/delete), **transactions**, **gestion globale des erreurs**, Entity Framework, sécurité des endpoints (Auth0) | annoncé |
+
 ## Le fil rouge : `LibraryApp`
 
-Une petite gestion de bibliothèque qui grandit avec les notions du cours :
+Une petite gestion de bibliothèque pour **apprendre chaque notion avant de l'appliquer au projet**. Les étapes 4 à 7 suivent la structure du prof (solution Pubs) :
 
 | Étape | Notion | Ce que j'ajoute |
 |---|---|---|
 | 1 | Repository + tests | `Book`, `IBookRepository`, `FakeBookRepository`, tests xUnit |
 | 2 | SQL Server + ADO.NET | table `Books`, `AdoNetBookRepository`, Factory, `appsettings.json` |
 | 3 | SQL hors du code | fichiers `.sql` incorporés, procédure stockée, tests d'intégration (Testcontainers) |
-| 4 | Architecture en couches | projets Domain / Application / Infrastructure, async |
-| 5 | Web API | controllers, injection de dépendances, DTO |
-| 6 | Gestion des erreurs | `ProblemDetails`, traduction des `SqlException` |
-| 7 | Dapper + jointures | `Author`, relation N-N `BookAuthor`, multi-mapping |
-| … | notions suivantes | Code First (EF Core), transactions… |
+| 4 | Clean architecture + Web API | projets Api / Application / Domain / Infrastructure / Tests, injection de dépendances, async |
+| 5 | Pattern use case | `Book.Create` + exceptions du domaine, `GetAllBooksUseCase`, DTO + mapping, tests Moq |
+| 6 | Dapper | `DapperBookRepository`, `Author` en N-N (multi-mapping), tests de l'infrastructure |
+| 7 | Erreurs + transactions | gestionnaire global (`ProblemDetails`), traduction des `SqlException`, transaction |
 
 ## Planning
 
-**Semaine de vacances : 3 × 2h**
+**Semaine de vacances : 3 × 2h** (les bases : indispensables pour comprendre la suite)
 
 - [ ] Séance 1 — Fondations : repository, fake, tests xUnit, workflow Git → [`seances/seance-01`](seances/seance-01)
 - [ ] Séance 2 — SQL Server, ADO.NET, Factory, `appsettings.json`
 - [ ] Séance 3 — SQL incorporé, procédure stockée, Docker + Testcontainers
 
-**Ensuite : 2h par weekend**
+**Décembre : 2h par weekend** (rattraper les cours de novembre)
 
-- [ ] Weekend 1 — Architecture en couches + async/await
-- [ ] Weekend 2 — Web API ASP.NET Core + injection de dépendances
-- [ ] Weekend 3 — Gestion des erreurs (ProblemDetails, SqlException)
-- [ ] Weekend 4 — Dapper, jointures, base Pubs
-- [ ] Puis : nouvelles notions au fil des cours + projet d'examen
+- [ ] Weekend 1 — Clean architecture + Web API + injection de dépendances (cours du 5 nov.)
+- [ ] Weekend 2 — Pattern use case, domaine qui valide, DTO, tests avec Moq (cours du 21 nov.)
+- [ ] Weekend 3 — Dapper + tests par couche (cours du 19 et du 21 nov.)
+- [ ] Weekend 4 — Gestion globale des erreurs + transactions (prochains cours)
+
+**Janvier : le cahier des charges du projet**
+
+- [ ] Use cases et règles avec identifiants (à partir de [`projet/README.md`](projet/README.md))
+- [ ] Schéma entité-association (Looping ou draw.io), à montrer au prof en début de cours
+- [ ] Choix techniques : front, Dapper ou EF, SQL Server, Auth0
+
+**De février à mai : coder le projet**
+
+- [ ] Une branche par work item, tests et couverture dans la CI, Auth0
+- [ ] Permanences du samedi (10h-12h) pour les questions
+- [ ] **30 mai, 23h : remise sur Moodle**
 
 ## À préparer
 
 - [ ] Docker Desktop installé (indispensable pour la séance 3)
-- [ ] Transcrire les cours manquants (5 nov., 19 nov., et 29 oct. / 21 nov. s'il y en a eu)
+- [ ] Installer la base **pubs** dans SQL Server (script dans la conversation du cours, base nommée exactement `pubs`)
+- [ ] Looping (outil de schéma EA, en .zip sur Teams) ou draw.io
+- [ ] Décider : projet seul·e ou à 2 ?
+- [ ] Transcrire les prochains cours au fil de l'eau (29 oct. et 12 nov. : y a-t-il eu cours ?)
 
 ## Mon code
 
@@ -72,5 +100,6 @@ Sur chaque PC, les deux repos sont côte à côte dans `C:\Users\admin\source\re
   cd C:\Users\admin\source\repos\SGBD2026_DemoRepo
   git pull
   ```
-- Résumés de cours : [`sources/`](sources) (1, 8 et 15 octobre)
+- Résumés de cours : [`sources/`](sources) (1, 8, 15 oct. ; 5, 19, 21, 26 nov.)
+- Énoncé du projet : [`projet/README.md`](projet/README.md)
 - [`CLAUDE.md`](CLAUDE.md) : contexte et consignes pour les sessions Claude (sur tous mes PC)

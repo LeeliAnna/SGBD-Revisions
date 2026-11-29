@@ -6,7 +6,8 @@ Ce fichier sert de mémoire partagée entre les sessions Claude, sur tous mes PC
 ## Contexte
 
 - J'ai pris du retard et je reprends tout depuis le début.
-- **Examen** : un projet SGBD à rendre en **juin 2027**, à **défendre** à l'oral. Je dois comprendre et savoir expliquer chaque ligne.
+- **Examen** : le projet « Gestion des vols d'un aéroport et réservations », tout est dans `projet/README.md`. Remise sur Moodle le **dimanche 30 mai 2027 à 23h** (sources, cahier des charges, script DB), puis un oral d'1h. Seul·e ou à 2. Backend .NET, clean architecture, pattern use case, Auth0, tests + couverture dans la CI, Git avec work items et merge requests. Je dois comprendre et savoir expliquer chaque ligne.
+- Le cahier des charges doit refléter exactement le code (*« ce qui est dans l'analyse doit se trouver dans le code, et inversement »*). Les règles métier sont numérotées R-01 à R-24 dans `projet/README.md` : réutiliser ces identifiants.
 - Le prof évalue aussi **l'historique Git** (issues, branches, PR) : *« montrez-moi vos lignes du temps »*.
 - **Temps disponible** : environ 2h par semaine pour ce cours (2h par jour le weekend, partagées avec le cours Web). Pendant les vacances, 6h sur la semaine.
 - Le cours Web a son propre repo, https://github.com/LeeliAnna/WEB-Revisions (local : `C:\Users\admin\source\repos\WEB-Revisions`) : ne pas mélanger les deux.
@@ -29,8 +30,10 @@ Ce fichier sert de mémoire partagée entre les sessions Claude, sur tous mes PC
 ## Sources
 
 - `sources/AAAA-MM-JJ-sujet.md` : résumés de cours générés depuis mes transcriptions (outil « Transcriptor »). Format : en-tête, résumé, plan, points clés, fiches, signaux examen 🎯, infos pratiques, lexique, quiz, zones d'ombre.
-- Cours transcrits : 1, 8 et 15 octobre.
-- **Cours manquants** (à transcrire) : ceux des commits du prof du 5, 19 et 21 novembre (architecture en couches, Web API, gestion des erreurs, Dapper/Pubs), et peut-être le 29 octobre.
+- Cours transcrits : 1, 8 et 15 octobre ; 5, 19, 21 (samedi, Teams) et 26 novembre. Les cours ont lieu le **jeudi**.
+- Statut inconnu : 29 octobre et 12 novembre (pas de commit du prof, peut-être pas de cours).
+- Prochains cours annoncés : Dapper dans l'API (insert/update/delete), transactions, gestion globale des erreurs, puis Entity Framework et sécurité. Dernier cours le 25 février 2027.
+- Documents bruts : `C:\Users\admin\Downloads\SGBD - Sources` (transcripts, énoncé `projet sgbd.docx`, notes `explications.docx`, exemple de cahier des charges `Cdc-FifaManager…pdf`).
 
 ## Quand je donne un nouveau transcript
 
@@ -52,3 +55,5 @@ Ce fichier sert de mémoire partagée entre les sessions Claude, sur tous mes PC
 - [ ] Séance 1 faite
 - [ ] Séance 2 à préparer : SQL Server, ADO.NET, Factory, `appsettings.json`
 - [ ] Séance 3 à préparer : SQL incorporé, procédure stockée, Testcontainers
+- [ ] Weekends 1 à 4 (décembre) à préparer : clean archi + API + DI, use case + DTO + Moq, Dapper + tests par couche, erreurs + transactions
+- [ ] Janvier : cahier des charges du projet. Février à mai : code du projet.
