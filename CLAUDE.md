@@ -54,7 +54,7 @@ Ce fichier sert de mémoire partagée entre les sessions Claude, sur tous mes PC
 
 - [x] Séance 1 préparée (fiche + exercices)
 - [ ] Séance 1 faite
-- [ ] Séance 2 à préparer : SQL Server, ADO.NET, Factory, `appsettings.json`
-- [ ] Séance 3 à préparer : SQL incorporé, procédure stockée, Testcontainers
-- [ ] Weekends 1 à 4 (décembre) à préparer : clean archi + API + DI, use case + DTO + Moq, Dapper + tests par couche, erreurs + transactions
+- [x] Séances 2 à 7 préparées : 2 ADO.NET/Factory, 3 SQL incorporé/Testcontainers, 4 clean archi/API/DI, 5 use case/DTO/Moq, 6 Dapper/N-N/tests par couche, 7 erreurs/transactions
+- [ ] **Séance 7 provisoire** : à réajuster dès que les transcripts des cours sur la gestion globale des erreurs et les transactions arrivent
+- [ ] Séances 2 à 7 faites
 - [ ] Janvier : cahier des charges du projet. Février à mai : code du projet.

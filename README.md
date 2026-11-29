@@ -44,15 +44,15 @@ Une petite gestion de bibliothèque pour **apprendre chaque notion avant de l'ap
 **Semaine de vacances : 3 × 2h** (les bases : indispensables pour comprendre la suite)
 
 - [ ] Séance 1 — Fondations : repository, fake, tests xUnit, workflow Git → [`seances/seance-01`](seances/seance-01)
-- [ ] Séance 2 — SQL Server, ADO.NET, Factory, `appsettings.json`
-- [ ] Séance 3 — SQL incorporé, procédure stockée, Docker + Testcontainers
+- [ ] Séance 2 — SQL Server, ADO.NET, Factory, `appsettings.json` → [`seances/seance-02`](seances/seance-02)
+- [ ] Séance 3 — SQL incorporé, procédure stockée, Docker + Testcontainers → [`seances/seance-03`](seances/seance-03)
 
 **Décembre : 2h par weekend** (rattraper les cours de novembre)
 
-- [ ] Weekend 1 — Clean architecture + Web API + injection de dépendances (cours du 5 nov.)
-- [ ] Weekend 2 — Pattern use case, domaine qui valide, DTO, tests avec Moq (cours du 21 nov.)
-- [ ] Weekend 3 — Dapper + tests par couche (cours du 19 et du 21 nov.)
-- [ ] Weekend 4 — Gestion globale des erreurs + transactions (prochains cours)
+- [ ] Weekend 1 (séance 4) — Clean architecture + Web API + injection de dépendances → [`seances/seance-04`](seances/seance-04)
+- [ ] Weekend 2 (séance 5) — Pattern use case, domaine qui valide, DTO, tests avec Moq → [`seances/seance-05`](seances/seance-05)
+- [ ] Weekend 3 (séance 6) — Dapper, auteurs en N-N, tests par couche → [`seances/seance-06`](seances/seance-06)
+- [ ] Weekend 4 (séance 7) — Gestion globale des erreurs + transactions *(provisoire, à ajuster après les cours)* → [`seances/seance-07`](seances/seance-07)
 
 **Janvier : le cahier des charges du projet**
 
