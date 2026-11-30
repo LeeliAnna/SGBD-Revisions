@@ -78,7 +78,7 @@ Une petite gestion de bibliothèque pour **apprendre chaque notion avant de l'ap
 
 Ce repo contient le **cours** : planning, fiches et consignes. Le **code** des exercices et du fil rouge `LibraryApp` est dans un repo séparé :
 
-- Repo d'exercices : *(lien à ajouter, par exemple https://github.com/LeeliAnna/SGBD-Exercices)*
+- Repo d'exercices : https://github.com/LeeliAnna/LibraryApp (local : `C:\Users\admin\source\repos\SGBD-Exercices`, branche principale `master`)
 
 Sur chaque PC, les deux repos sont côte à côte dans `C:\Users\admin\source\repos`.
 
