@@ -121,6 +121,30 @@ Issue → branche (créée depuis l'issue) → fetch + checkout
 
 > 🎯 *« montrez-moi vos repos, montrez-moi vos lignes du temps »* : l'historique Git compte dans l'évaluation.
 
+### Supprimer une branche : quand et pourquoi c'est sans risque
+
+Le bon critère, c'est **la PR est mergée**, pas « l'issue est fermée » : une issue peut être fermée à la main sans que rien n'ait été mergé.
+
+Une fois la PR mergée, supprimer la branche **ne fait rien perdre** :
+- ses commits sont **dans `main`** (le merge les y a amenés) ;
+- la **PR reste consultable** pour toujours, avec ses commits, ses runs de CI et un bouton *Restore branch* ;
+- la ligne du temps que regarde le prof (issues, PR, commits) est donc intacte.
+
+Une branche **non mergée** est différente : ses commits n'existent que sur elle. La supprimer les rend introuvables.
+
+**Sur GitHub** : bouton *Delete branch* sur la PR juste après le merge, ou onglet *Branches* → 🗑. Pour ne plus y penser : *Settings → General → Pull Requests* → ☑ **Automatically delete head branches**.
+
+**En local** (la suppression sur GitHub ne touche pas ton PC) :
+
+```powershell
+git switch main
+git pull
+git fetch --prune          # oublie les branches supprimées sur GitHub
+git branch -d nom-branche  # -d refuse si la branche n'est pas mergée : c'est une sécurité
+```
+
+`git branch -D` (majuscule) force la suppression d'une branche non mergée : à n'utiliser qu'en sachant ce qu'on jette.
+
 ---
 
 ## Questions de défense (réponds à voix haute, sans regarder)
