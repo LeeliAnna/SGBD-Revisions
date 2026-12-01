@@ -59,7 +59,7 @@ Ce fichier sert de mémoire partagée entre les sessions Claude, sur tous mes PC
 ## Avancement
 
 - [x] Séance 1 préparée (fiche + exercices)
-- [ ] Séance 1 faite : étape 1 du fil rouge mergée (PR #2 de LibraryApp, 18 tests). Restent : le défi CI (facultatif) et la factorisation de `Program.cs` (titres et affichages dupliqués)
+- [ ] Séance 1 faite : étape 1 du fil rouge mergée (PR #2 de LibraryApp, 18 tests). Défi CI fait (PR #4 et #6 : `dotnet.yml`, ruleset actif sur `main`, test rouge puis vert ; le merge bloqué n'a pas encore été vu en direct car la PR #6 a été ouverte après les deux commits). Reste : la factorisation de `Program.cs` (titres et affichages dupliqués)
 - [x] Séances 2 à 7 préparées : 2 ADO.NET/Factory, 3 SQL incorporé/Testcontainers, 4 clean archi/API/DI, 5 use case/DTO/Moq, 6 Dapper/N-N/tests par couche, 7 erreurs/transactions
 - [ ] **Séance 7 provisoire** : à réajuster dès que les transcripts des cours sur la gestion globale des erreurs et les transactions arrivent
 - [ ] Séances 2 à 7 faites
