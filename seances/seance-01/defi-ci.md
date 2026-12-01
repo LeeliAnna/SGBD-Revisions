@@ -83,7 +83,7 @@ jobs:
         run: echo "Bonjour depuis GitHub Actions"
 
       - name: Récupérer le code du repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Lister les fichiers
         run: ls -R
@@ -95,6 +95,10 @@ Lis-le avec les règles du 3.1 :
 - `steps` est une **liste de 3 étapes** : chaque `- name:` commence une nouvelle étape.
 
 👉 **À faire** : écris-le dans `.github/workflows/dotnet.yml` (il est court, tape-le), commit, push, puis regarde l'onglet **Actions** sur GitHub. Clique sur l'étape « Lister les fichiers » : tu vois l'arborescence de ton repo **telle que la machine de GitHub la voit**. Repère où se trouve ton `.slnx`.
+
+**Ce que tu vas voir dans *Actions*** :
+- La page du run affiche d'abord un **résumé** (le job `hello` et ses annotations). Pour voir la sortie des commandes, clique sur le **job `hello`** à gauche, puis sur la flèche ▸ devant l'étape « Lister les fichiers » : elle se déplie et montre l'arborescence.
+- Un avertissement jaune *« Node.js 20 actions are deprecated »* : ce n'est **pas une erreur** (le run reste vert). Les actions toutes faites (`checkout`, `setup-dotnet`) sont elles-mêmes des programmes JavaScript, exécutés avec Node.js ; la version `@v4` tourne sur Node 20, que GitHub abandonne. La version `@v5` tourne sur Node 24 : utilise `actions/checkout@v5` (et plus tard `actions/setup-dotnet@v5`) et l'avertissement disparaît. Le prof a écrit son fichier avant ce changement, d'où ses `@v4`/`@v3`.
 
 ### 3.3 Étape 2 : le transformer en ta CI
 
@@ -143,8 +147,8 @@ Le YAML est un format de configuration où **l'indentation fait la structure** :
 
 | Étape | Ce qu'elle fait | Mot-clé |
 |---|---|---|
-| Checkout | télécharge ton repo sur la machine virtuelle, qui est vide au départ | `uses: actions/checkout@v4` |
-| Setup .NET | installe le SDK .NET | `uses: actions/setup-dotnet@…` avec `dotnet-version: '10.0.x'` |
+| Checkout | télécharge ton repo sur la machine virtuelle, qui est vide au départ | `uses: actions/checkout@v5` |
+| Setup .NET | installe le SDK .NET | `uses: actions/setup-dotnet@v5` avec `dotnet-version: '10.0.x'` |
 | Restore | télécharge les packages NuGet (xUnit…) | `run: dotnet restore …` |
 | Build | compile | `run: dotnet build … --no-restore` |
 | Test | lance les tests | `run: dotnet test … --no-build` |
