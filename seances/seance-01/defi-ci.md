@@ -166,6 +166,17 @@ La CI s'exécute depuis la **racine du repo**, et ta solution n'y est pas.
 
 <details><summary>Indice : vérifier en local</summary>Ouvre un terminal <strong>à la racine du repo</strong> et lance exactement les commandes <code>dotnet restore</code>, <code>build</code> et <code>test</code> que tu as écrites dans le YAML. Si elles marchent chez toi depuis ce dossier, le chemin est bon.</details>
 
+### Erreurs fréquentes quand la CI tourne sous Linux
+
+| Message dans *Actions* | Cause probable |
+|---|---|
+| `MSB1009: Project file does not exist` | le chemin vers le `.slnx` ou le `.csproj` est faux : faute de frappe, dossier manquant, ou mauvaise casse |
+| le fichier existe chez toi mais pas pour la CI | Linux **distingue les majuscules** : `libraryapp.slnx` ≠ `LibraryApp.slnx`. Windows, lui, s'en moque, donc le test en local ne détecte pas l'erreur |
+| chemin « collé » sans séparateurs | `\` n'est pas un séparateur sous Linux : le terminal (bash) le prend pour un caractère d'échappement. Utilise `/`, qui fonctionne **aussi** sous Windows |
+| `--no-build` ne trouve pas les DLL | la `--configuration` du test n'est pas **exactement** la même que celle du build |
+
+Méthode : dans *Actions*, ouvre l'étape **rouge** (la première qui échoue), lis la **dernière ligne d'erreur**, puis compare le chemin affiché caractère par caractère avec le résultat du `ls -R` de l'étape 1.
+
 ## 5. Tester ta CI
 
 1. Commit et push sur ta branche, puis ouvre la PR.
