@@ -41,6 +41,20 @@ string d = $"{film} a {film.Length} lettres, sorti il y a {2026 - annee} ans";
 
 ⚠️ Pour écrire une vraie accolade dans une chaîne `$`, on la double : `$"{{ {film} }}"` donne `{ Matrix }`.
 
+### Un objet dans une chaîne : `ToString()` est appelé pour toi
+
+```csharp
+Film? film = repo.GetFilmById(1);   // une classe qui redéfinit ToString()
+
+string a = film.ToString();   // 💥 NullReferenceException si film est null
+string b = film?.ToString();  // null si film est null (et le type devient string?)
+string c = $"{film}";         // "" (chaîne vide) si film est null : jamais d'exception
+```
+
+- `Console.WriteLine(film)` et `$"{film}"` appellent **automatiquement** `ToString()`. C'est pour ça que redéfinir `ToString()` dans ta classe change ce qui s'affiche.
+- Un objet `null` dans une interpolation devient une chaîne **vide**, sans planter.
+- `?.` (opérateur conditionnel null) : « appelle la méthode seulement si l'objet n'est pas `null`, sinon donne `null` ».
+
 ## 3. Répéter un caractère
 
 ```csharp
