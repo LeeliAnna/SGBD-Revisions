@@ -126,6 +126,8 @@ Ajoute `.github/workflows/dotnet.yml`, dans ton repo d'exercices. Il fait `dotne
 2. Répare : elle repasse au vert.
 3. Active la protection de `main` : PR obligatoire et CI verte requise.
 
+👉 Explications détaillées, bloc par bloc, pièges et questions de défense : [`defi-ci.md`](defi-ci.md).
+
 ---
 
 ## ✅ Checklist de fin de séance
