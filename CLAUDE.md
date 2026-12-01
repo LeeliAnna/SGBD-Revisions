@@ -29,7 +29,7 @@ Ce fichier sert de mémoire partagée entre les sessions Claude, sur tous mes PC
 ## Organisation des repos
 
 - **Ce repo-ci = le cours** : `README.md` (planning), `seances/seance-NN/fiche.md` et `exercices.md`, `sources/` (résumés de cours).
-- **Mon code** (exercices + fil rouge `LibraryApp`) est dans un **repo séparé** : https://github.com/LeeliAnna/LibraryApp, cloné dans `C:\Users\admin\source\repos\SGBD-Exercices` (racine Git ; la solution console est dans `LibraryApp/`, la future `LibraryApi` ira à côté). Branche principale : `master`. Pour une relecture : lire les fichiers, `dotnet build` puis `dotnet test`, et regarder l'historique Git (issues, branches, PR).
+- **Mon code** (exercices + fil rouge `LibraryApp`) est dans un **repo séparé** : https://github.com/LeeliAnna/LibraryApp, cloné dans `C:\Users\admin\source\repos\SGBD-Exercices` (racine Git ; la solution console est dans `LibraryApp/`, la future `LibraryApi` ira à côté). Branche principale : `main` (renommée depuis `master` le 1er décembre 2026). Repo public, ruleset « Build et Tests » sur `main` (PR + `build-and-test` requis). Pour une relecture : lire les fichiers, `dotnet build` puis `dotnet test`, et regarder l'historique Git (issues, branches, PR).
 - Repo du prof : https://github.com/VFIBXL/SGBD2026_DemoRepo (cloné localement dans `C:\Users\admin\source\repos\SGBD2026_DemoRepo`). `prof-repo/` est une copie locale ignorée par Git.
 - Ancien travail : `C:\Users\admin\source\repos\Ephec_SGBD` contient déjà le devoir `Manager` (fake, ADO.NET, Testcontainers). C'est pour ça que le fil rouge porte sur un autre domaine : la bibliothèque (`Book`, puis `Author` en N-N).
 

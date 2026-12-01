@@ -184,6 +184,8 @@ Méthode : dans *Actions*, ouvre l'étape **rouge** (la première qui échoue), 
 3. **Casse volontairement un test** (par exemple, attends 5 livres au lieu de 3), puis push : la PR doit passer au **rouge** et désigner le test.
 4. Répare, puis push : elle repasse au **vert**.
 
+**Créer la PR quand le bandeau « Compare & pull request » a disparu** (il ne reste affiché qu'environ une heure après le push) : onglet **Pull requests → New pull request**, choisis `base: main` (la cible) et `compare: ta-branche` (la source), puis **Create pull request**. Autre chemin : onglet **Branches**, puis *New pull request* sur la ligne de ta branche.
+
 ## 6. La protection de `master`
 
 Sur GitHub : **Settings → Branches → Add branch protection rule** (ou *Rules → Rulesets*, selon l'interface), pour la branche `master`. Les trois conditions du cours :
@@ -203,7 +205,7 @@ Vérifie aussi, dans ta règle :
 - **Enforcement status** sur *Active* (et non *Disabled*) ;
 - **Target branches** : ajoute la branche `master` (ou *Include default branch*). Sans cible, la règle ne s'applique à rien (« Applies to 0 targets »).
 
-Remarque : en local, ta branche s'appelle `main`, mais sur GitHub c'est `master`. Ça marche (elle suit `origin/master`), mais c'est source de confusion. La règle de protection doit viser **`master`**.
+Remarque : si tu renommes la branche par défaut sur GitHub (*Settings → General → Default branch*, par exemple `master` → `main`), ta branche locale suit encore l'ancien nom. Après un `git fetch --prune`, `git branch -vv` affiche `[origin/master: gone]` ; rebranche-la avec `git branch -u origin/main main`, puis `git remote set-head origin -a`.
 
 ## Questions de défense
 
