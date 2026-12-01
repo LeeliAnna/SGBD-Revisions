@@ -195,6 +195,14 @@ Sur GitHub : **Settings → Branches → Add branch protection rule** (ou *Rules
 - le nom du contrôle requis doit être **exactement** le nom de ton job ;
 - ce nom n'apparaît dans la liste qu'**après** que le workflow a tourné au moins une fois. Fais donc le § 5 avant.
 
+⚠️ **Repo privé sur un compte gratuit** : GitHub te laisse créer la règle, mais affiche *« Your rulesets won't be enforced on this private repository »* : elle n'est **pas appliquée**. Deux solutions :
+- rendre le repo **public** (*Settings → General → Danger Zone → Change visibility*) ;
+- ou obtenir **GitHub Pro**, offert aux étudiants avec le *GitHub Student Developer Pack* (education.github.com), puis utiliser une règle classique (*Add classic branch protection rule*).
+
+Vérifie aussi, dans ta règle :
+- **Enforcement status** sur *Active* (et non *Disabled*) ;
+- **Target branches** : ajoute la branche `master` (ou *Include default branch*). Sans cible, la règle ne s'applique à rien (« Applies to 0 targets »).
+
 Remarque : en local, ta branche s'appelle `main`, mais sur GitHub c'est `master`. Ça marche (elle suit `origin/master`), mais c'est source de confusion. La règle de protection doit viser **`master`**.
 
 ## Questions de défense
