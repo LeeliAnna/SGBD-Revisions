@@ -183,6 +183,7 @@ Méthode : dans *Actions*, ouvre l'étape **rouge** (la première qui échoue), 
 2. Sur GitHub, onglet **Actions** : le workflow tourne (jaune), puis passe au vert ✅ ou au rouge ❌. Clique dessus pour voir le détail de chaque étape.
 3. **Casse volontairement un test** (par exemple, attends 5 livres au lieu de 3), puis push : la PR doit passer au **rouge** et désigner le test.
 4. Répare, puis push : elle repasse au **vert**.
+5. **Seulement maintenant**, merge. Si tu merges avant l'étape 3, les commits rouge/vert arrivent sur une branche déjà fusionnée : aucune PR ne les montre, et tu ne vois pas le bouton *Merge* bloqué.
 
 **Créer la PR quand le bandeau « Compare & pull request » a disparu** (il ne reste affiché qu'environ une heure après le push) : onglet **Pull requests → New pull request**, choisis `base: main` (la cible) et `compare: ta-branche` (la source), puis **Create pull request**. Autre chemin : onglet **Branches**, puis *New pull request* sur la ligne de ta branche.
 
