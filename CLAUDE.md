@@ -20,6 +20,12 @@ Ce fichier sert de mémoire partagée entre les sessions Claude, sur tous mes PC
 - Pas de corrigé complet dans les fiches : la correction se fait en relisant mon code.
 - Réponses en français.
 
+## Comment me répondre (important)
+
+- **Les explications vont directement dans le repo**, sans attendre que je le demande. Quand j'ai besoin d'une explication de cours (une notion, un rappel, un défi), Claude l'écrit dans le fichier qui convient (`seances/seance-NN/…`), committe, puis dans le chat donne un **court résumé + le lien** vers le fichier. Je ne veux pas avoir à redemander « mets ça dans le repo ».
+- Les **relectures de mon code** restent dans le chat (elles sont propres à mon code du moment), sauf si une notion générale en ressort : elle va alors aussi dans la fiche.
+- **Pas de HTML dans le chat** (`<details>`, `<summary>`, `<code>`, `<strong>`…) : le chat l'affiche en texte brut avec les balises. Dans le chat, uniquement du Markdown simple ; les indices s'écrivent « Indice 1 : … », « Indice 2 : … ». Les `<details>` restent autorisés **dans les fichiers `.md`** du repo (ils s'affichent bien sur GitHub).
+
 ## Organisation des repos
 
 - **Ce repo-ci = le cours** : `README.md` (planning), `seances/seance-NN/fiche.md` et `exercices.md`, `sources/` (résumés de cours).
