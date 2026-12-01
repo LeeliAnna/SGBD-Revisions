@@ -141,7 +141,8 @@ Avant de coder, relis ton `Program.cs` et note sur papier **ce qui se répète**
 1. Issue « Factoriser Program.cs », puis branche depuis l'issue.
 2. **Avant de toucher au code**, lance le programme et copie sa sortie dans un fichier texte : c'est ta référence.
 3. Un commit par méthode extraite. Après chaque extraction, relance et compare avec la référence.
-4. PR ouverte **dès le premier commit**. Regarde le bouton *Merge* bloqué pendant que la CI tourne, puis merge quand elle est verte.
+4. PR ouverte **dès le premier commit**, en **brouillon** : sur GitHub, flèche à côté de *Create pull request* → **Create draft pull request**. Une PR brouillon signale « travail en cours, ne pas merger » : la CI tourne quand même à chaque push, et l'historique de la PR raconte toute la progression. Quand tout est fini, clique sur **Ready for review**, puis merge quand la CI est verte.
+   - Tu peux aussi n'ouvrir la PR qu'à la fin : la CI tourne déjà à chaque push grâce au déclencheur `push`. Tu perds seulement la vue « progression » dans la PR.
 
 <details><summary>Indice 1 : la signature des méthodes</summary>Demande-toi ce qui <strong>change</strong> d'un appel à l'autre : c'est ça qui devient un paramètre. Pour le titre, seul le texte change. Pour la liste, seule la collection change. Quel type de paramètre accepte à la fois une <code>List&lt;Book&gt;</code> et le résultat de <code>repo.GetAll()</code> ?</details>
 
