@@ -132,7 +132,7 @@ Avant de coder, relis ton `Program.cs` et note sur papier **ce qui se répète**
 
 ### Ce que tu dois obtenir
 
-> 📖 Mal à l'aise avec les chaînes (`$"..."`, `new string`, `.Length`) ? Fais d'abord le [rappel sur les chaînes](rappel-chaines.md) (15 min).
+> 📖 Mal à l'aise avec les chaînes (`$"..."`, `new string`, `.Length`) ? Fais d'abord le [rappel sur les chaînes](rappel-chaines.md) (15 min). En panne de mots anglais pour nommer tes variables ? Voir le [mémo nommage](nommage.md).
 
 - Des **méthodes `static` privées** dans la classe `Program`, à côté de `Main`, une par répétition.
 - `Main` devient une **suite lisible d'étapes** : on lit le scénario comme une histoire, sans détail d'affichage.
