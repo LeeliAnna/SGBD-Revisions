@@ -35,7 +35,95 @@ SGBD-Exercices/              ← racine du repo
 - GitHub ne lit que le dossier `.github` situé **à la racine du repo**. Un `.github` placé dans un projet est ignoré.
 - L'Explorateur de solutions de Visual Studio ne montre pas la racine du repo, et *Ajouter → Classe* crée une classe C#, même si on nomme le fichier `.yml`. Crée plutôt les dossiers et le fichier dans l'**Explorateur Windows** (un fichier texte renommé `dotnet.yml`), puis ouvre-le dans un éditeur.
 
-## 3. Le fichier YAML, bloc par bloc
+## 3. Apprendre le YAML pas à pas (si tu bloques)
+
+### 3.1 Les 3 seules règles de syntaxe à connaître
+
+```yaml
+# 1. Une clé et sa valeur, séparées par « : » suivi d'un espace
+name: Mon workflow
+
+# 2. L'indentation (2 espaces) dit « ceci appartient à la clé du dessus »
+voiture:
+  marque: Peugeot      # marque appartient à voiture
+  moteur:
+    puissance: 110     # puissance appartient à moteur
+
+# 3. Un tiret « - » = un élément d'une liste
+courses:
+  - pain
+  - lait
+# Un élément de liste peut lui-même contenir plusieurs clés :
+etudiants:
+  - nom: Anna
+    age: 20            # aligné sous « nom » : même élément de la liste
+  - nom: Bob
+    age: 22
+```
+
+Les `steps:` d'un workflow sont exactement le cas des `etudiants` : une **liste**, dont chaque élément a plusieurs clés (`name`, `uses` ou `run`, parfois `with`).
+
+### 3.2 Étape 1 : un workflow « découverte », qui ne fait pas encore de .NET
+
+Ce workflow ne compile rien : il dit bonjour, récupère le code et liste les fichiers. Il sert à voir **comment ça marche**, et à vérifier que ton fichier est au bon endroit.
+
+```yaml
+name: Découverte
+
+on:
+  push:
+    branches:
+      - '**'
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dire bonjour
+        run: echo "Bonjour depuis GitHub Actions"
+
+      - name: Récupérer le code du repo
+        uses: actions/checkout@v4
+
+      - name: Lister les fichiers
+        run: ls -R
+```
+
+Lis-le avec les règles du 3.1 :
+- `on` contient `push`, qui contient `branches`, qui est une **liste** d'un seul élément (`'**'` = toutes les branches) ;
+- `jobs` contient **un** job nommé `hello` ;
+- `steps` est une **liste de 3 étapes** : chaque `- name:` commence une nouvelle étape.
+
+👉 **À faire** : écris-le dans `.github/workflows/dotnet.yml` (il est court, tape-le), commit, push, puis regarde l'onglet **Actions** sur GitHub. Clique sur l'étape « Lister les fichiers » : tu vois l'arborescence de ton repo **telle que la machine de GitHub la voit**. Repère où se trouve ton `.slnx`.
+
+### 3.3 Étape 2 : le transformer en ta CI
+
+Modifie ce même fichier petit à petit. Après chaque changement : commit, push, regarde *Actions*.
+
+1. Renomme le workflow et le job (par exemple `build-and-test`, c'est ce nom qui servira à la protection de branche).
+2. Ajoute `pull_request` dans les déclencheurs, à côté de `push`, avec la même structure.
+3. Supprime les étapes « bonjour » et « lister », mais **garde le checkout** (il doit rester en premier).
+4. Ajoute les étapes suivantes en complétant les `???` :
+
+```yaml
+      - name: Installer .NET
+        uses: ???                  # l'action officielle « setup-dotnet » (voir le tableau du § 4)
+        with:
+          dotnet-version: ???      # quelle version utilise ton projet ? (regarde TargetFramework)
+
+      - name: Restaurer les packages
+        run: dotnet restore ???    # le chemin de ton .slnx depuis la racine (vu à l'étape 1)
+
+      - name: Compiler
+        run: ???                   # build, sans refaire le restore
+
+      - name: Lancer les tests
+        run: ???                   # test, sans recompiler
+```
+
+⚠️ Les étapes ajoutées doivent être **alignées** sur le `- name:` du checkout. Un espace de trop ou de moins, et GitHub refuse le fichier (le message d'erreur apparaît dans *Actions*).
+
+## 4. Le fichier YAML, bloc par bloc
 
 Le YAML est un format de configuration où **l'indentation fait la structure** :
 - **uniquement des espaces**, jamais de tabulation (erreur n°1) ;
@@ -47,7 +135,7 @@ Le YAML est un format de configuration où **l'indentation fait la structure** :
 |---|---|---|
 | `name:` | le nom affiché dans l'onglet *Actions* de GitHub | libre |
 | `on:` → `push:` et `pull_request:` | les **déclencheurs** : quand lancer la CI | `branches: - '**'` signifie « toutes les branches » |
-| `jobs:` → `build-and-test:` | un **job**, c'est-à-dire un ensemble d'étapes | ce nom sert à la protection de branche (§ 5) |
+| `jobs:` → `build-and-test:` | un **job**, c'est-à-dire un ensemble d'étapes | ce nom sert à la protection de branche (§ 6) |
 | `runs-on: ubuntu-latest` | la machine virtuelle utilisée (Linux) | |
 | `steps:` | la liste des étapes, chacune commence par `- name:` | |
 
@@ -74,14 +162,14 @@ La CI s'exécute depuis la **racine du repo**, et ta solution n'y est pas.
 
 <details><summary>Indice : vérifier en local</summary>Ouvre un terminal <strong>à la racine du repo</strong> et lance exactement les commandes <code>dotnet restore</code>, <code>build</code> et <code>test</code> que tu as écrites dans le YAML. Si elles marchent chez toi depuis ce dossier, le chemin est bon.</details>
 
-## 4. Tester ta CI
+## 5. Tester ta CI
 
 1. Commit et push sur ta branche, puis ouvre la PR.
 2. Sur GitHub, onglet **Actions** : le workflow tourne (jaune), puis passe au vert ✅ ou au rouge ❌. Clique dessus pour voir le détail de chaque étape.
 3. **Casse volontairement un test** (par exemple, attends 5 livres au lieu de 3), puis push : la PR doit passer au **rouge** et désigner le test.
 4. Répare, puis push : elle repasse au **vert**.
 
-## 5. La protection de `master`
+## 6. La protection de `master`
 
 Sur GitHub : **Settings → Branches → Add branch protection rule** (ou *Rules → Rulesets*, selon l'interface), pour la branche `master`. Les trois conditions du cours :
 - ☑ **Require a pull request before merging** : plus de push direct sur `master` ;
@@ -90,7 +178,7 @@ Sur GitHub : **Settings → Branches → Add branch protection rule** (ou *Rules
 
 ⚠️ Pièges cités au cours :
 - le nom du contrôle requis doit être **exactement** le nom de ton job ;
-- ce nom n'apparaît dans la liste qu'**après** que le workflow a tourné au moins une fois. Fais donc le § 4 avant.
+- ce nom n'apparaît dans la liste qu'**après** que le workflow a tourné au moins une fois. Fais donc le § 5 avant.
 
 Remarque : en local, ta branche s'appelle `main`, mais sur GitHub c'est `master`. Ça marche (elle suit `origin/master`), mais c'est source de confusion. La règle de protection doit viser **`master`**.
 
