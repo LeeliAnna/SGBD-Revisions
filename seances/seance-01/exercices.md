@@ -119,6 +119,53 @@ Dans `Program.cs`, déclare `IBookRepository repo = new FakeBookRepository();`, 
 
 ---
 
+## D. Factoriser `Program.cs` (30 min)
+
+> Objectif : appliquer **DRY** (*Don't Repeat Yourself*) sur ton programme de démonstration. Le comportement ne change pas : seule l'organisation du code change. C'est un **refactoring**.
+
+### Repérer les répétitions
+
+Avant de coder, relis ton `Program.cs` et note sur papier **ce qui se répète** :
+1. Le **titre encadré** (3 `Console.WriteLine` à chaque section). Les tirets sont comptés à la main : si tu changes un titre, le cadre ne correspond plus.
+2. L'**affichage d'une liste de livres** (un `foreach` + `Console.WriteLine`), présent deux fois.
+3. Le **« succès ou échec »** : un `if/else` qui affiche un message selon un `bool` (Update, Delete), ou selon un `null` (GetById).
+
+### Ce que tu dois obtenir
+
+- Des **méthodes `static` privées** dans la classe `Program`, à côté de `Main`, une par répétition.
+- `Main` devient une **suite lisible d'étapes** : on lit le scénario comme une histoire, sans détail d'affichage.
+- La sortie console est **identique** avant et après (sauf si tu améliores volontairement le cadre).
+
+### Démarche Git (comme pour le reste)
+
+1. Issue « Factoriser Program.cs », puis branche depuis l'issue.
+2. **Avant de toucher au code**, lance le programme et copie sa sortie dans un fichier texte : c'est ta référence.
+3. Un commit par méthode extraite. Après chaque extraction, relance et compare avec la référence.
+4. PR ouverte **dès le premier commit**. Regarde le bouton *Merge* bloqué pendant que la CI tourne, puis merge quand elle est verte.
+
+<details><summary>Indice 1 : la signature des méthodes</summary>Demande-toi ce qui <strong>change</strong> d'un appel à l'autre : c'est ça qui devient un paramètre. Pour le titre, seul le texte change. Pour la liste, seule la collection change. Quel type de paramètre accepte à la fois une <code>List&lt;Book&gt;</code> et le résultat de <code>repo.GetAll()</code> ?</details>
+
+<details><summary>Indice 2 : un cadre qui s'adapte au titre</summary>Le constructeur <code>new string(caractère, nombre)</code> répète un caractère. La longueur d'une chaîne est donnée par <code>.Length</code>. Combien de caractères ajoutent <code>"| "</code> et <code>" |"</code> ?</details>
+
+<details><summary>Indice 3 : succès ou échec</summary>Une méthode qui reçoit un <code>bool</code> et le message à afficher en cas de succès. Le <code>if/else</code> peut même devenir un ternaire dans un seul <code>Console.WriteLine</code>. Pour GetById, que vaut l'expression <code>foundBook != null</code> ?</details>
+
+<details><summary>Indice 4 : ce qu'on ne factorise pas</summary>Les appels au repository (<code>AddBook</code>, <code>DeleteBook</code>…) restent dans <code>Main</code> : c'est le <strong>scénario</strong>. On n'extrait que la <strong>présentation</strong>, qui se répète.</details>
+
+### Petits nettoyages au passage
+
+- `Id = 0` dans le `new Book()` de l'ajout : est-il utile, sachant que c'est le repository qui choisit l'Id ?
+- `}else` : mets un espace, ou laisse Visual Studio reformater (`Ctrl+K`, `Ctrl+D`).
+- Les noms `b` et `book` pour la même chose dans deux boucles : la méthode extraite règle ce point toute seule.
+
+### Questions de défense
+
+1. Qu'est-ce qu'un refactoring ? Comment prouves-tu que tu n'as rien cassé ?
+2. Pourquoi le paramètre de ta méthode d'affichage est-il un `IEnumerable<Book>` plutôt qu'une `List<Book>` ?
+3. Pourquoi tes méthodes sont-elles `static` ?
+4. Qu'est-ce que DRY, et quel est le risque concret d'un code dupliqué (pense au cadre du titre) ?
+
+---
+
 ## Défi facultatif : la CI
 
 Ajoute `.github/workflows/dotnet.yml`, dans ton repo d'exercices. Il fait `dotnet build` puis `dotnet test` sur `LibraryApp.slnx` (ou `.sln`) à chaque push et à chaque PR. Ensuite :
